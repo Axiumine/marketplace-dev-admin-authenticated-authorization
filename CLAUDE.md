@@ -20,13 +20,11 @@ Tier/concern split, port table, terminology, auth model live there. Not here.
   Merged → delete branch with `-d` only, never `-D`.
 - **Push-on-request** — no `git push` unless the user asked for it in that message.
 - **Never lower a coverage or mutation threshold, and never remove a gate.** A threshold miss gets a
-  missing test written, not a lowered number. Bypasses (`SKIP_QODANA=1`, `--no-verify`) are gate
+  missing test written, not a lowered number. Bypasses (`--no-verify`) are gate
   removals: use only when the user says so.
-- **Never run the mutation gate by hand.** `yarn test:mutation` is hook-only — `pre-push` calls it and
-  nothing else does, not to check a change and not on one file. To reproduce a survivor, apply the
-  mutant by hand in the source and run `yarn test` instead.
-  ⚠️ Since ADR-055 the script has a second caller, `.github/workflows/gates.yml`, which runs it on
-  every pull request — two callers, both automated, and a hand is neither.
+- **Never run the mutation gate by hand.** `yarn test:mutation` is CI-only — `.github/workflows/gates.yml` runs it
+  and no git hook does, not to check a change and not on one file. To reproduce a survivor, apply the mutant by
+  hand in the source and run `yarn test` instead.
 - **Do not re-inline `marketplace-common`'s authorization helpers, and do not merge the three
   `*-authenticated-authorization` services into one.** Both are decisions the user has already taken,
   against — survey and rejected alternatives in the decision doc above.
